@@ -1,5 +1,8 @@
 # Copilot Usage Tracker
 
+[![CI](https://github.com/kanalive/github-copilot-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/kanalive/github-copilot-tracker/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A VS Code extension that tracks your daily **GitHub Copilot** usage — requests, input/output/cached tokens, the model used, and **estimated cost** — and turns it into charts, a prompt‑caching deep‑dive, an end‑of‑month run‑rate projection, and a token‑optimization coach.
 
 Everything runs **locally**. Your prompts and usage never leave your machine (see [Data & privacy](#data--privacy)).
@@ -145,12 +148,9 @@ Architecture: a local OTLP receiver → span normalizer → JSONL store → aggr
 
 ## Contributing
 
-Issues and PRs welcome — especially:
-
-- **Rate‑card updates** ([`rate-card.json`](rate-card.json)) when provider prices change.
-- Model‑name mappings as Copilot's catalogue evolves.
-
-Please run `npm test` and `npm run check-types` before opening a PR.
+Issues and PRs welcome — especially **rate-card updates** ([`rate-card.json`](rate-card.json))
+when provider prices change. See [CONTRIBUTING.md](CONTRIBUTING.md) for the rate-card
+format, how model keys are matched, and the PR checklist.
 
 ## Disclaimer
 
