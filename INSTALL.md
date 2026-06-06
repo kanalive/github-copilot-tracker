@@ -31,6 +31,8 @@ code --install-extension github-copilot-tracker-*.vsix
 3. Use Copilot **Chat** or **agent** — usage shows up in the status bar.
 4. Open **Copilot Tracker: Open Dashboard**.
 
+![Dashboard](screenshots/dashboard.jpg)
+
 > Inline code completions are free and produce no token data — only Chat/agent requests are tracked.
 
 ## 3. (Optional) Deep mode

@@ -9,9 +9,9 @@ Everything runs **locally**. Your prompts and usage never leave your machine (se
 
 > Since **June 1, 2026** Copilot bills on token usage (1 AI Credit = $0.01). This extension helps you see where the tokens — and the money — go.
 
-<!-- Add screenshots before/after publishing a release:
-![Dashboard](media/screenshot-dashboard.png)
--->
+![Dashboard — usage-over-time with range toggle, end-of-month run-rate projection, and per-model breakdown](screenshots/dashboard.jpg)
+
+![Insights — prompt-caching deep-dive, the "Why is my context large?" diagnostic (deep mode), and the optimization coach](screenshots/insights.jpg)
 
 ## Features
 
