@@ -28,8 +28,11 @@ code --install-extension github-copilot-tracker-*.vsix
 
 1. Run **Copilot Tracker: Enable Telemetry** from the Command Palette (`Ctrl/Cmd+Shift+P`).
 2. **Reload the window** when prompted (so Copilot Chat starts exporting usage).
-3. Use Copilot **Chat** or **agent** — usage shows up in the status bar.
-4. Open **Copilot Tracker: Open Dashboard**.
+3. Use Copilot **Chat** or **agent** — today's usage appears in the **status bar** (bottom-right). **Click it to open the dashboard.**
+
+   ![Status bar item — click to open the dashboard](screenshots/statusbar.jpg)
+
+4. You can also open it from the Command Palette: **Copilot Tracker: Open Dashboard**.
 
 ![Dashboard](screenshots/dashboard.jpg)
 

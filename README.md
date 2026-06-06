@@ -70,8 +70,10 @@ code --install-extension github-copilot-tracker-*.vsix
 ## Getting started
 
 1. After install, run **Copilot Tracker: Enable Telemetry** (or accept the first‑run prompt), then **reload the window** when asked. This points Copilot Chat's OTel exporter at the local receiver.
-2. Use Copilot **Chat** or **agent** normally. Usage appears in the status bar and dashboard.
-3. Open the dashboard with **Copilot Tracker: Open Dashboard**.
+2. Use Copilot **Chat** or **agent** normally. Today's usage appears in the **status bar** (bottom‑right).
+3. **Click the status‑bar item** to open the dashboard — or run **Copilot Tracker: Open Dashboard** from the Command Palette.
+
+![Status bar item — click to open the dashboard](screenshots/statusbar.jpg)
 
 No live Copilot yet? Run **Copilot Tracker: Simulate Event** a few times to populate the dashboard with synthetic data.
 
