@@ -1,0 +1,53 @@
+// Copy this block into your VS Code settings.json to override Copilot Tracker's
+// model pricing. Values are USD per 1,000,000 tokens and are MERGED over the
+// built-in defaults (these values currently mirror the defaults).
+//
+// Keys are matched case-insensitively as substrings of the model id reported by
+// Copilot's telemetry, longest key first — so "claude-sonnet" matches
+// "claude-sonnet-4.5". Partial overrides are allowed: include only the fields
+// you want to change (e.g. just { "input": 4 }).
+//
+// Sources (mid-2026): Anthropic model table (Opus 4.8 / Sonnet 4.6 / Haiku 4.5;
+// cache read = 0.1x input, cache write = 1.25x input @ 5-min TTL); OpenAI &
+// Google published API list prices. GitHub Copilot bills token usage at these
+// listed API rates (1 AI Credit = $0.01). Verify against your provider's current
+// rate card before relying on the dollar figures.
+{
+  "copilotTracker.modelRates": {
+    // ── Anthropic (Claude) — Copilot offers Opus 4.5–4.8, Sonnet 4.5/4.6, Haiku 4.5.
+    //    Priced per tier; cacheRead = 0.1x input, cacheWrite = 1.25x input (5-min TTL).
+    "claude-opus":   { "input": 5.00, "output": 25.00, "cacheRead": 0.50, "cacheWrite": 6.25 },
+    "claude-sonnet": { "input": 3.00, "output": 15.00, "cacheRead": 0.30, "cacheWrite": 3.75 },
+    "claude-haiku":  { "input": 1.00, "output": 5.00,  "cacheRead": 0.10, "cacheWrite": 1.25 },
+
+    // ── OpenAI (GPT-5 family) — cached input = discounted read, no write premium.
+    "gpt-5.5":       { "input": 5.00, "output": 30.00, "cacheRead": 0.50,  "cacheWrite": 5.00 },
+    "gpt-5.4":       { "input": 2.50, "output": 15.00, "cacheRead": 0.25,  "cacheWrite": 2.50 },
+    "gpt-5.4-mini":  { "input": 0.75, "output": 4.50,  "cacheRead": 0.075, "cacheWrite": 0.75 },
+    "gpt-5.4-nano":  { "input": 0.20, "output": 1.25,  "cacheRead": 0.02,  "cacheWrite": 0.20 },
+    "gpt-5.3-codex": { "input": 2.50, "output": 15.00, "cacheRead": 0.25,  "cacheWrite": 2.50 }, // estimate
+    "gpt-5-mini":    { "input": 0.25, "output": 2.00,  "cacheRead": 0.025, "cacheWrite": 0.25 },
+
+    // ── Google (Gemini) — cacheRead ~0.1x input, no write premium.
+    "gemini-3.5-flash": { "input": 1.50, "output": 9.00,  "cacheRead": 0.15, "cacheWrite": 1.50 },
+    "gemini-3.1-pro":   { "input": 2.00, "output": 12.00, "cacheRead": 0.20, "cacheWrite": 2.00 },
+    "gemini-3-flash":   { "input": 0.50, "output": 3.00,  "cacheRead": 0.05, "cacheWrite": 0.50 },
+    "gemini-2.5-pro":   { "input": 1.25, "output": 10.00, "cacheRead": 0.31, "cacheWrite": 1.25 },
+
+    // ── Microsoft / specialized (no public per-token rate card — estimates) ──
+    "mai-code": { "input": 0.15, "output": 0.60, "cacheRead": 0.015, "cacheWrite": 0.15 }, // estimate
+    "raptor":   { "input": 0.15, "output": 0.60, "cacheRead": 0.015, "cacheWrite": 0.15 }  // estimate
+  },
+
+  // The optimization coach also has tunable knobs (these are the defaults):
+  // "Expensive" = high output price — the coach nudges you to downshift routine
+  // work off these. Add "claude-sonnet" if you also want Sonnet-tier flagged.
+  "copilotTracker.expensiveModels": [
+    "opus", "gpt-5.5", "gpt-5.4", "gemini-3.1-pro"
+  ],
+  "copilotTracker.coach.savingsMultipliers": {
+    "cacheAdoptionRate": 0.4,
+    "modelDownshiftPercentage": 0.3,
+    "modelSavingsTier": 0.7
+  }
+}

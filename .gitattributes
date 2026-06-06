@@ -1,0 +1,7 @@
+# Normalize line endings to LF for all text files.
+* text=auto eol=lf
+
+# Binary assets.
+*.png binary
+*.vsix binary
+*.ico binary

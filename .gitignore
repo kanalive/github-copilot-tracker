@@ -1,0 +1,9 @@
+node_modules/
+dist/
+out/
+out-test/
+*.vsix
+.DS_Store
+
+# Maintainer-only notes (not part of the public repo)
+PUBLISHING.md

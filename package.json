@@ -1,0 +1,227 @@
+{
+  "name": "github-copilot-tracker",
+  "displayName": "Copilot Usage Tracker",
+  "description": "Track daily GitHub Copilot usage — requests, input/output/cached tokens, model, and estimated cost — with charts, a prompt-caching deep-dive, and a token-optimization coach.",
+  "version": "0.2.0",
+  "publisher": "kanalive",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e2e",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kanalive/github-copilot-tracker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kanalive/github-copilot-tracker/issues"
+  },
+  "homepage": "https://github.com/kanalive/github-copilot-tracker#readme",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "copilot",
+    "usage",
+    "tokens",
+    "cost",
+    "telemetry"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "copilotTracker.openDashboard",
+        "title": "Copilot Tracker: Open Dashboard",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "copilotTracker.enableTelemetry",
+        "title": "Copilot Tracker: Enable Telemetry"
+      },
+      {
+        "command": "copilotTracker.enableDeepMode",
+        "title": "Copilot Tracker: Enable Deep Mode (measure prompt composition)"
+      },
+      {
+        "command": "copilotTracker.refresh",
+        "title": "Copilot Tracker: Refresh"
+      },
+      {
+        "command": "copilotTracker.toggleUnit",
+        "title": "Copilot Tracker: Toggle Tokens / Amount"
+      },
+      {
+        "command": "copilotTracker.exportData",
+        "title": "Copilot Tracker: Export Usage Data (JSON)"
+      },
+      {
+        "command": "copilotTracker.setToken",
+        "title": "Copilot Tracker: Set GitHub Token (PAT)"
+      },
+      {
+        "command": "copilotTracker.simulateEvent",
+        "title": "Copilot Tracker: Simulate Event (dev)"
+      },
+      {
+        "command": "copilotTracker.clearData",
+        "title": "Copilot Tracker: Clear All Usage Data"
+      },
+      {
+        "command": "copilotTracker.showDiagnostics",
+        "title": "Copilot Tracker: Show Diagnostics"
+      },
+      {
+        "command": "copilotTracker.updateRates",
+        "title": "Copilot Tracker: Update Rate Card Now"
+      }
+    ],
+    "configuration": {
+      "title": "Copilot Usage Tracker",
+      "properties": {
+        "copilotTracker.receiverPort": {
+          "type": "number",
+          "default": 4318,
+          "description": "Local port the OTLP/HTTP receiver listens on (127.0.0.1). Copilot's OTel exporter is pointed here."
+        },
+        "copilotTracker.quotaRefreshSeconds": {
+          "type": "number",
+          "default": 300,
+          "minimum": 30,
+          "description": "How often to poll GitHub for remaining Copilot credits/quota."
+        },
+        "copilotTracker.defaultUnit": {
+          "type": "string",
+          "enum": [
+            "tokens",
+            "amount"
+          ],
+          "default": "amount",
+          "description": "Default display unit for charts and status bar."
+        },
+        "copilotTracker.currency": {
+          "type": "string",
+          "enum": [
+            "usd",
+            "credits"
+          ],
+          "default": "usd",
+          "description": "Show monetary values as US dollars or GitHub AI Credits (1 credit = $0.01)."
+        },
+        "copilotTracker.modelRates": {
+          "type": "object",
+          "default": {},
+          "description": "Override model pricing. Map of model id -> { input, output, cacheRead, cacheWrite } in USD per 1,000,000 tokens. Merged over the built-in rate table.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "number"
+              },
+              "output": {
+                "type": "number"
+              },
+              "cacheRead": {
+                "type": "number"
+              },
+              "cacheWrite": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "copilotTracker.statusBar.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show today's usage in the status bar."
+        },
+        "copilotTracker.githubApiBaseUrl": {
+          "type": "string",
+          "default": "https://api.github.com",
+          "description": "GitHub API base URL for the quota/credits card. For GitHub Enterprise Cloud (ghe.com) use https://api.<your-subdomain>.ghe.com; for GitHub Enterprise Server use https://<host>/api/v3. The local token/cost dashboard works regardless of this setting."
+        },
+        "copilotTracker.rateCardUrl": {
+          "type": "string",
+          "default": "https://raw.githubusercontent.com/kanalive/github-copilot-tracker/main/rate-card.json",
+          "description": "Public URL to a JSON rate card. Defaults to the project's maintained card on GitHub, pulled on startup and once a day. These prices sit above the built-in defaults; your own copilotTracker.modelRates still override them. Set to empty to use only the rates bundled with this version."
+        },
+        "copilotTracker.rateCardAutoUpdate": {
+          "type": "boolean",
+          "default": true,
+          "description": "When a rate card URL is set, pull it on startup and once a day. Turn off to fetch only via the 'Update Rate Card Now' command."
+        },
+        "copilotTracker.expensiveModels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "opus",
+            "gpt-5.5",
+            "gpt-5.4",
+            "gemini-3.1-pro"
+          ],
+          "description": "Model name substrings (case-insensitive) to flag as expensive (high output price) in optimization tips. The coach suggests downshifting routine work off these. Matched longest-first."
+        },
+        "copilotTracker.coach.savingsMultipliers": {
+          "type": "object",
+          "default": {
+            "cacheAdoptionRate": 0.4,
+            "modelDownshiftPercentage": 0.3,
+            "modelSavingsTier": 0.7
+          },
+          "description": "Coach optimization tip savings multipliers: cacheAdoptionRate (% of cache misses recoverable), modelDownshiftPercentage (% of spend shiftable to cheaper tier), modelSavingsTier (cost reduction factor of cheaper tier).",
+          "properties": {
+            "cacheAdoptionRate": {
+              "type": "number",
+              "description": "What fraction of low cache-hit events can adopt better caching (0–1)"
+            },
+            "modelDownshiftPercentage": {
+              "type": "number",
+              "description": "What fraction of expensive-model spend can shift to a cheaper tier (0–1)"
+            },
+            "modelSavingsTier": {
+              "type": "number",
+              "description": "Cost savings multiplier when shifting to cheaper tier (0–1)"
+            }
+          }
+        }
+      }
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "copilotTracker.simulateEvent",
+          "when": "copilotTracker.devMode"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.js --production",
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "check-types": "tsc --noEmit",
+    "build-tests": "node esbuild.js --tests",
+    "test": "node esbuild.js --tests && node --test \"out-test/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.21.5",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.3",
+    "protobufjs": "^7.3.0"
+  }
+}
