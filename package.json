@@ -212,7 +212,7 @@
     "watch": "node esbuild.js --watch",
     "check-types": "tsc --noEmit",
     "build-tests": "node esbuild.js --tests",
-    "test": "node esbuild.js --tests && node --test \"out-test/*.test.js\""
+    "test": "node esbuild.js --tests && node --test out-test/*.test.js"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",

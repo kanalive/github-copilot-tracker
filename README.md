@@ -38,7 +38,7 @@ Copilot Chat can export OpenTelemetry (OTel) spans that include per‑request to
 
 ## Installation
 
-This extension is **not on the VS Code Marketplace**. Install it one of two ways.
+This extension is **not on the VS Code Marketplace**. Install it one of two ways (see [INSTALL.md](INSTALL.md) for a quick-start).
 
 ### Option A — install a prebuilt VSIX (recommended)
 

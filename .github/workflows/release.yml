@@ -1,0 +1,38 @@
+name: Release
+
+# Builds the VSIX and attaches it to a GitHub Release whenever a version tag
+# is pushed, e.g.:
+#   npm version patch        # bumps package.json + creates a vX.Y.Z tag
+#   git push --follow-tags
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Package VSIX
+        run: npx @vscode/vsce package --no-dependencies -o "github-copilot-tracker-${{ github.ref_name }}.vsix"
+
+      - name: Create release and attach VSIX
+        uses: softprops/action-gh-release@v2
+        with:
+          files: '*.vsix'
+          generate_release_notes: true
